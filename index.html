@@ -302,8 +302,7 @@ button.stamp:disabled{opacity:.2;cursor:default}
     <section class="stage sheet" data-stage="reveal" hidden>
       <p class="env">The last page</p>
       <h2 class="tt">Knew it.</h2>
-      <p class="lede">Took you long enough. Press play, then read.</p>
-      <div class="voice" id="voice"></div>
+      <p class="lede">Now read.</p>
       <div class="letter">
         <div>
           <p class="poem" id="poem" data-text="You have answered me with no
@@ -721,14 +720,13 @@ $('#pool').onclick=e=>{
 };
 $('#slots').onclick=e=>{const b=e.target.closest('button');if(!b)return;lk.splice(+b.dataset.s,1);$('#lMsg').textContent='';lDraw()};
 
-const NO=['No','Are you sure?','Salma.','Liar.','Try that again','Be honest','Okay, fine. Yes.'];
+const NO=['No','Are you sure?','Salma.','Liar.','Try that again','Be honest','Come on, darling 🥺'];
 let aN=0,aLast=0;
 function aInit(){aN=0;const n=$('#no');n.textContent=NO[0];n.style.left='';n.style.top='';n.className='btn ghost';$('#yes').style.transform=''}
 function dodge(){
   if(aN>=NO.length-1||Date.now()-aLast<350)return;
   aLast=Date.now();aN++;play('key',.6);
   const n=$('#no'),box=$('#askbox');n.textContent=NO[aN];
-  if(aN===NO.length-1){n.className='btn';return}
   const y=$('#yes'),s=1+aN*.1;y.style.transform=`scale(${s})`;
   const w=n.offsetWidth,h=n.offsetHeight,W=box.clientWidth,H=box.clientHeight;
   const cx=y.offsetLeft+y.offsetWidth/2,cy=y.offsetTop+y.offsetHeight/2,hw=y.offsetWidth*s/2+14,hh=y.offsetHeight*s/2+14;
@@ -740,7 +738,7 @@ function dodge(){
 const noB=$('#no');
 noB.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge()});
 noB.addEventListener('pointerdown',e=>{if(aN<NO.length-1){e.preventDefault();dodge()}});
-noB.addEventListener('click',()=>{if(aN>=NO.length-1)go('reveal');else dodge()});
+noB.addEventListener('click',()=>{if(aN>=NO.length-1)shake(noB);else dodge()});
 $('#yes').onclick=()=>{play('ding',.9);go('reveal')};
 
 /* the last page */
@@ -774,9 +772,6 @@ const MIC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#
 let dk='sweet',dO=[],dI=0;
 const poem=$('#poem'),POEM=poem.dataset.text;
 function rInit(){
-  $('#voice').innerHTML=AUDIO
-    ?`<div class="mic" aria-hidden="true">${MIC}</div><audio controls preload="metadata" src="${AUDIO}"></audio>`
-    :`<div class="mic" aria-hidden="true">${MIC}</div><div style="flex:1 1 220px"><b class="tw-font" style="font-size:19px;color:var(--maroon)">A voice note, just for you</b><br><span class="muted" style="font-size:15px">Draft: Humaid's recording goes here.</span></div>`;
   if(!poem.textContent){$('#skip').hidden=false;typeOut(poem,POEM,26,.32).then(()=>{$('#skip').hidden=true})}
   else $('#skip').hidden=true;
   deal(dk);
