@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="A letter for you">
+<meta property="og:description" content="Five sealed envelopes. Open them in order.">
+<title>Letters for Salma</title>
+<meta name="claude:search" content="A romantic typewriter-themed puzzle game: five sealed envelopes hold a cryptic crossword, a coded telegram to decipher, a five-letter word guess, a photo tile puzzle and a sixteen-word grouping grid. Each opened envelope gives a stamped word; together they unlock a final question, a typed love letter, a voice note and a deck of flirty index cards. Maroon, cream paper and typewriter type, with key clacks, a carriage bell and soft jazz.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#33070f;--wine:#4a0c18;--maroon:#6e1424;--stamp:#9e1830;--paper:#f3e8d4;--paper2:#e9dcc3;--ink:#231414;--faded:#7c6b58;--blush:#f2a9b9;--cream:#f6ecda;
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--deep)}
+body{margin:0;background:var(--deep) var(--grain);color:var(--cream);font:17px/1.6 "Courier Prime","Courier New",monospace;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3,.tw-font{font-family:"Special Elite","Courier New",monospace;font-weight:400;line-height:1.08;margin:0}
+h1{font-size:clamp(38px,5.4vw,54px);color:var(--maroon);margin-bottom:14px}
+h2{font-size:clamp(30px,4.2vw,42px);color:var(--maroon);margin-bottom:10px}
+h3{font-size:clamp(24px,3vw,30px);color:var(--maroon);margin-bottom:8px}
+p{margin:0 0 12px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--blush);outline-offset:3px}
+.typing::after{content:"_";animation:blink .8s steps(1) infinite;margin-left:1px}
+@keyframes blink{50%{opacity:0}}
+
+/* paper */
+.sheet{position:relative;background:var(--paper) var(--grain);color:var(--ink);border-radius:3px;padding:clamp(22px,4.6vw,50px);box-shadow:0 2px 0 var(--paper2),0 34px 70px -30px rgba(0,0,0,.75)}
+.sheet .muted{color:var(--faded)}
+.btn{min-height:48px;padding:0 24px;border-radius:4px;border:0;background:var(--maroon);color:var(--paper);font:400 17px "Special Elite","Courier New",monospace;box-shadow:0 3px 0 #2a050c;transition:transform .1s,box-shadow .1s,background .2s}
+.btn:hover{background:var(--stamp)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #2a050c}
+.btn.ghost{background:transparent;color:var(--maroon);border:2px solid var(--maroon);box-shadow:none}
+.btn.ghost:hover{background:#6e142412}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{min-height:1.6em;color:var(--stamp);font-weight:700;margin:14px 0 0}
+.center{text-align:center;justify-content:center}
+
+/* hero */
+.hero{position:relative;background:#120306;overflow:hidden}
+.himg{position:absolute;inset:0;background:url("typewriter.jpg") center/cover no-repeat,radial-gradient(70% 90% at 78% 45%,#7a1a2c,#2a060d 62%,#14040a)}
+.himg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,4,9,.92) 0%,rgba(30,4,9,.55) 42%,rgba(30,4,9,0) 70%),linear-gradient(0deg,var(--deep) 0%,rgba(51,7,15,0) 30%)}
+.hin{position:relative;min-height:min(86vh,760px);display:flex;align-items:center}
+.hsheet{width:min(100%,520px);transform:rotate(-1.2deg)}
+.hsheet .sig{font-family:"Special Elite",monospace;font-size:22px;color:var(--maroon);margin:18px 0 0}
+.where{color:var(--faded);margin-bottom:18px}
+@media(max-width:760px){
+  .himg{position:relative;inset:auto;aspect-ratio:16/10;background-position:60% center}
+  .himg::after{background:linear-gradient(0deg,var(--deep) 0%,rgba(51,7,15,0) 45%)}
+  .hin{min-height:0;margin-top:-64px;padding-top:0}
+  .hsheet{transform:rotate(-.8deg)}
+}
+.seals{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 22px}
+.seal{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:400 20px "Special Elite",monospace;color:#f6c9d3;background:radial-gradient(circle at 35% 30%,#b42a44,#7a1326 55%,#4f0a17);box-shadow:0 0 0 3px #8a1a2e,0 3px 6px rgba(0,0,0,.35),inset 0 -3px 6px rgba(0,0,0,.35);position:relative;transition:transform .4s}
+.seal.open{background:radial-gradient(circle at 35% 30%,#f7c9d4,#e897ab 60%,#c8667f);color:var(--maroon);box-shadow:0 0 0 3px #e2a3b3,0 3px 6px rgba(0,0,0,.25)}
+.seal.open::after{content:"";position:absolute;width:3px;height:120%;background:var(--paper);transform:rotate(28deg);opacity:.85}
+
+/* stamps (keys) */
+.stamps{display:flex;gap:12px;flex-wrap:wrap}
+.stamp{font:400 18px "Special Elite",monospace;color:var(--stamp);border:2.5px solid var(--stamp);padding:8px 14px;border-radius:3px;transform:rotate(-3deg);background:transparent;letter-spacing:.06em;mix-blend-mode:multiply}
+.stamp.blank{color:#b9a98f;border-color:#c9b99e;border-style:dashed;transform:none}
+button.stamp{min-height:46px}
+button.stamp:disabled{opacity:.2;cursor:default}
+.stamp.big{font-size:22px;padding:10px 18px}
+
+/* game shell */
+#game{padding-top:clamp(20px,3vw,40px)}
+.stage{max-width:860px;margin:0 auto}
+.env{color:var(--faded);margin:0 0 6px}
+.lede{max-width:40em}
+.won{display:flex;align-items:center;gap:16px 22px;flex-wrap:wrap;margin-top:24px;padding-top:22px;border-top:2px dashed #cdbd9f}
+.won p{margin:0;flex:1 1 200px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+
+/* cryptic */
+.cnum{color:var(--faded);margin:18px 0 0}
+.clue{font:400 clamp(22px,3.2vw,30px)/1.35 "Special Elite",monospace;margin:8px 0 22px}
+.def{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:3px;text-underline-offset:7px;transition:text-decoration-color .4s}
+.def.show{text-decoration-color:var(--stamp)}
+.cells{position:relative;width:fit-content;max-width:100%}
+.cellrow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,46px));gap:clamp(3px,1vw,7px)}
+.cell{aspect-ratio:5/6;display:grid;place-items:center;border-bottom:3px solid #8d7e66;background:#ebdfc8;font:400 clamp(18px,5.2vw,28px)/1 "Special Elite",monospace;color:var(--ink);border-radius:2px 2px 0 0}
+.cell.cur{background:#f2a9b966;border-color:var(--maroon)}
+.cell.given{color:var(--stamp)}
+.cell.ok{background:var(--maroon);color:var(--paper);border-color:var(--maroon)}
+.cells input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;cursor:text}
+.exp{margin:18px 0 0;padding:12px 16px;border-left:3px solid var(--stamp);background:#ebdfc8}
+
+/* keyboard */
+.kb{max-width:560px;margin:20px auto 0;display:grid;gap:7px}
+.kr{display:flex;gap:5px;justify-content:center}
+.kb button{flex:1 1 0;min-height:50px;padding:0;border-radius:10px;border:2px solid #b8ad9b;background:linear-gradient(#2e2424,#151010);color:var(--paper);font:400 17px "Special Elite",monospace;box-shadow:0 3px 0 #0a0707,inset 0 1px 0 rgba(255,255,255,.14);transition:transform .06s,box-shadow .06s}
+.kb button:active{transform:translateY(2px);box-shadow:0 1px 0 #0a0707}
+.kb button.wide{flex:1.6 1 0;font-size:13px}
+.kb .g,.wt.g{background:var(--maroon);border-color:var(--maroon);color:var(--paper)}
+.kb .y,.wt.y{background:var(--blush);border-color:var(--blush);color:var(--ink)}
+.kb .b{background:#8a7e70;border-color:#8a7e70;color:#d9ccb4}
+.wt.b{background:#d8cbb2;border-color:#d8cbb2;color:#8a7d6d}
+
+/* telegram */
+.tgram{background:#efe2c6;border:1.5px solid #cdbb98;padding:clamp(16px,3vw,26px);margin-top:16px;border-radius:2px}
+.tghead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--faded);border-bottom:1.5px dashed #c4b08b;padding-bottom:10px;margin-bottom:16px;font-size:15px}
+.tg{display:flex;flex-wrap:wrap;gap:16px 20px}
+.tw{display:flex;gap:3px}
+.tc{display:grid;justify-items:center;width:27px;border:0;background:none;padding:0}
+.tc .p{display:grid;place-items:center;height:32px;width:100%;border-bottom:2px solid #8d7e66;font:400 22px "Special Elite",monospace;color:var(--maroon)}
+.tc .c{font-size:13px;color:var(--faded);margin-top:2px}
+.tc.same .p{background:#f2a9b944}
+.tc.sel .p{background:#f2a9b9aa;border-color:var(--maroon)}
+.tc.given .p{color:var(--ink);border-bottom-style:double;border-bottom-width:4px}
+.tg.done .tc .p{color:var(--ink);background:none}
+
+/* wordle */
+.wg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;width:min(100%,320px);margin:10px auto 0}
+.wt{aspect-ratio:1;display:grid;place-items:center;border:2px solid #c8b796;background:#efe3cb;font:400 clamp(22px,6vw,30px)/1 "Special Elite",monospace;color:var(--ink);border-radius:3px}
+.wt.typed{border-color:var(--maroon)}
+.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:14px;color:var(--faded);margin:14px 0 0}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+
+/* picture */
+.print{width:min(100%,470px);margin:16px auto 0;background:#fbf7ef;padding:14px 14px 50px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);transform:rotate(.8deg);position:relative}
+.print .cap{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:400 18px "Special Elite",monospace;color:var(--maroon)}
+.pzw{position:relative}
+.pz{--pn:5;display:grid;grid-template-columns:repeat(var(--pn),minmax(0,1fr));gap:3px;aspect-ratio:1;background:#1a1010;transition:gap .6s}
+.pz button{border:0;padding:0;aspect-ratio:1;background-image:url("salma.jpg");background-size:calc(var(--pn)*100%) calc(var(--pn)*100%);transition:transform .15s}
+.pz button.sel{transform:scale(.88);box-shadow:0 0 0 3px var(--stamp);position:relative;z-index:1}
+.pz.done{gap:0}
+.peek{position:absolute;inset:0;background:url("salma.jpg") center/cover}
+.pnote{text-align:center;color:var(--faded);font-size:15px;margin:16px 0 0}
+
+/* connections */
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.cg button{min-height:66px;border-radius:4px;border:1.5px solid #c8b796;background:#efe3cb;font:400 clamp(12px,3.2vw,17px) "Special Elite",monospace;color:var(--ink);padding:4px;transition:background .15s,transform .15s}
+.cg button:hover{background:#e6d6b8}
+.cg button.on{background:var(--maroon);border-color:var(--maroon);color:var(--paper);transform:scale(.97)}
+.grp{grid-column:1/-1;border-radius:4px;padding:12px 14px;text-align:center;display:grid;gap:2px;animation:pop .4s;color:var(--ink)}
+.grp b{font-family:"Special Elite",monospace;font-weight:400;font-size:17px}.grp span{letter-spacing:.04em}.grp small{font-size:14px;opacity:.85}
+@keyframes pop{from{transform:scale(.95);opacity:.4}}
+.solved{display:grid;gap:8px}
+.dots{display:flex;gap:7px;align-items:center;justify-content:center;font-size:15px;color:var(--faded);margin:16px 0 0}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--maroon)}.dots i.gone{background:#d8cbb2}
+
+/* lock */
+.slots{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;min-height:60px;margin-top:20px}
+.slot{width:90px;height:46px;border-bottom:2.5px solid var(--maroon);opacity:.5}
+.pool{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.phrase{font:400 clamp(20px,3vw,26px) "Special Elite",monospace;color:var(--faded);text-align:center;margin-top:18px}
+
+/* ask */
+.askbox{position:relative;height:380px;overflow:hidden}
+.askbox h2{position:absolute;left:0;right:0;top:20px;text-align:center;font-size:clamp(34px,6.4vw,54px)}
+.askbox .sub{position:absolute;left:0;right:0;top:118px;text-align:center;color:var(--faded)}
+#yes,#no{position:absolute;top:64%;min-width:100px;transition:left .25s,top .25s,transform .3s}
+#yes{left:calc(50% - 124px)}
+#no{left:calc(50% + 20px);background:var(--paper);z-index:2}
+
+/* reveal */
+.voice{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:16px 18px;background:#ebdfc8;border-left:4px solid var(--maroon);margin:18px 0 6px}
+.voice audio{flex:1 1 240px;width:100%}
+.mic{width:52px;height:52px;border-radius:50%;background:var(--maroon);display:grid;place-items:center;flex:none}
+.letter{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(22px,4vw,44px);align-items:start;margin-top:28px}
+@media(max-width:720px){.letter{grid-template-columns:minmax(0,1fr)}}
+.poem{font:400 clamp(18px,2.3vw,20px)/1.85 "Courier Prime",monospace;white-space:pre-line;margin:0;min-height:22em}
+.sign{font:400 24px "Special Elite",monospace;color:var(--maroon);margin:10px 0 0}
+.nobu{background:#fbf7ef;padding:12px 12px 46px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);transform:rotate(-1.5deg);position:relative;margin:0}
+.nobu img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.nobu figcaption{position:absolute;left:0;right:0;bottom:11px;text-align:center;font:400 17px "Special Elite",monospace;color:var(--maroon)}
+.deck{margin-top:48px;padding-top:30px;border-top:2px dashed #cdbd9f}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.chips button{min-height:44px;padding:0 18px;border-radius:4px;border:2px solid var(--maroon);background:transparent;color:var(--maroon);font:400 16px "Special Elite",monospace}
+.chips button[aria-pressed=true]{background:var(--maroon);color:var(--paper)}
+.card{margin:20px 0 16px;min-height:230px;background:#fffdf7;padding:22px clamp(20px,4vw,32px) 26px;background-image:linear-gradient(transparent 52px,#e0868f 52px,#e0868f 54px,transparent 54px),repeating-linear-gradient(transparent 0 31px,#bcd3e4 31px 32px);background-position:0 0,0 22px;box-shadow:0 16px 34px -18px rgba(0,0,0,.55);transform:rotate(-.6deg);display:flex;flex-direction:column;gap:22px;color:var(--ink)}
+.card.dark{background-color:#2a080f;color:var(--paper);background-image:linear-gradient(transparent 52px,var(--blush) 52px,var(--blush) 54px,transparent 54px),repeating-linear-gradient(transparent 0 31px,#5a1a26 31px 32px)}
+.card.in{animation:deal .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes deal{from{opacity:0;transform:translateY(16px) rotate(-3deg)}}
+.ctop{display:flex;justify-content:space-between;gap:10px;font:400 16px "Special Elite",monospace;color:var(--stamp);height:30px}
+.card.dark .ctop{color:var(--blush)}
+.ctext{font:400 clamp(21px,3vw,28px)/1.42 "Special Elite",monospace;margin:0}
+
+/* sound toggle + footer */
+.snd{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #8a3a48;background:rgba(40,6,12,.88);color:var(--paper);font:400 15px "Special Elite",monospace}
+.foot{padding-block:28px 84px}
+.foot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#cbb3a4;font-size:15px}
+.foot button{background:none;border:0;color:#cbb3a4;text-decoration:underline;min-height:44px;padding:0 4px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="himg" role="img" aria-label="A maroon vintage typewriter on a walnut desk at night, with rose petals and a sealed envelope"></div>
+  <div class="band hin">
+    <div class="wrap" style="width:100%">
+      <div class="sheet hsheet">
+        <p class="where">Cairo, late.</p>
+        <h1>Dear Salma,</h1>
+        <p>I've sealed five envelopes. Each one opens with a puzzle, and each puzzle gives you one word. Put the five words in order and you'll have my question. The one you always answer wrong.</p>
+        <p class="muted">They're hard. I know who I'm writing to.</p>
+        <div class="seals" id="seals"><span class="seal">S</span><span class="seal">S</span><span class="seal">S</span><span class="seal">S</span><span class="seal">S</span></div>
+        <div class="row"><button class="btn" id="begin">Break the first seal</button></div>
+        <p class="sig">H.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="game" class="band" hidden>
+  <div class="wrap">
+
+    <section class="stage sheet" data-stage="cryptic" hidden>
+      <p class="env">Envelope one of five</p>
+      <h2 class="tt">The cryptic</h2>
+      <p class="lede">Five clues, proper cryptic rules: a definition at one end, wordplay for the rest. Every answer is about us. They get harder.</p>
+      <div id="cBody">
+        <p class="cnum" id="cNum">Clue 1 of 5</p>
+        <p class="clue" id="clue"></p>
+        <div class="cells" id="cells"><div class="cellrow" id="cellRow"></div><input id="cIn" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your answer"></div>
+        <p class="exp" id="cExp" hidden></p>
+        <div class="row" style="margin-top:22px"><button class="btn" id="cCheck">Check</button><button class="btn ghost" id="cHint">Hint</button><button class="btn" id="cNext" hidden>Next clue</button></div>
+        <p class="msg" id="cMsg" aria-live="polite"></p>
+      </div>
+      <div class="won" hidden><span class="stamp big"></span><p>First word. Keep it safe.</p><button class="btn" data-go="telegram">Next envelope</button></div>
+    </section>
+
+    <section class="stage sheet" data-stage="telegram" hidden>
+      <p class="env">Envelope two of five</p>
+      <h2 class="tt">The telegram</h2>
+      <p class="lede">I sent you a telegram in code. Every letter stands for a different one, and it's the same swap all the way through. Tap a letter, then type what you think it really is.</p>
+      <div class="tgram">
+        <div class="tghead"><span>Telegram. Urgent.</span><span>To: S. From: H.</span></div>
+        <div class="tg" id="tg"></div>
+      </div>
+      <div class="kb" id="tKb"></div>
+      <div class="row center" style="margin-top:16px"><button class="btn ghost" id="tHint">Hint</button><button class="btn ghost" id="tClear">Clear all</button></div>
+      <p class="msg center" id="tMsg" aria-live="polite" style="text-align:center"></p>
+      <div class="won" hidden><span class="stamp big"></span><p>Second word. You read me perfectly.</p><button class="btn" data-go="wordle">Next envelope</button></div>
+    </section>
+
+    <section class="stage sheet" data-stage="wordle" hidden>
+      <p class="env">Envelope three of five</p>
+      <h2 class="tt">The craving</h2>
+      <p class="lede">Six guesses at a five-letter word. The clue: something you'd never say no to. Unlike me.</p>
+      <div class="wg" id="wGrid"></div>
+      <div class="legend"><span><i style="background:var(--maroon)"></i>Right letter, right spot</span><span><i style="background:var(--blush)"></i>Right letter, wrong spot</span></div>
+      <p class="pnote" id="wHint2" hidden>Still stuck? Think plate, not phrase. Best with ewedu.</p>
+      <div class="kb" id="kb"></div>
+      <p class="msg" id="wMsg" aria-live="polite" style="text-align:center"></p>
+      <div class="row center"><button class="btn ghost" id="wRetry" hidden>Fresh page</button></div>
+      <div class="won" hidden><span class="stamp big"></span><p>Third word. Of course it was that.</p><button class="btn" data-go="picture">Next envelope</button></div>
+    </section>
+
+    <section class="stage sheet" data-stage="picture" hidden>
+      <p class="env">Envelope four of five</p>
+      <h2 class="tt">The evidence</h2>
+      <p class="lede">I have photos. Put this one back together and I might delete it. Tap two pieces to swap them. No counter, no help, two peeks.</p>
+      <div class="print"><div class="pzw"><div class="pz" id="pz"></div><div class="peek" id="peek" hidden></div></div><span class="cap" id="pCap">Exhibit A</span></div>
+      <p class="pnote" id="pNote">Tap a piece, then the piece to swap it with.</p>
+      <div class="row center" style="margin-top:14px"><button class="btn ghost" id="pPeek">Peek</button><button class="btn ghost" id="pShuffle">Shuffle again</button></div>
+      <p class="msg" id="pMsg" aria-live="polite" style="text-align:center"></p>
+      <div class="won" hidden><span class="stamp big"></span><p>Fourth word. And no, I'm not deleting it. That face lives in my camera roll forever.</p><button class="btn" data-go="connect">Last envelope</button></div>
+    </section>
+
+    <section class="stage sheet" data-stage="connect" hidden>
+      <p class="env">Envelope five of five</p>
+      <h2 class="tt">The connections</h2>
+      <p class="lede">Sixteen words, four groups of four. Some words want to be in two places. Use up all four mistakes and the whole grid starts again.</p>
+      <div class="solved" id="xSolved"></div>
+      <div class="cg" id="xGrid"></div>
+      <div class="dots" id="xDots"></div>
+      <div class="row center" id="xCtl" style="margin-top:16px"><button class="btn ghost" id="xShuffle">Shuffle</button><button class="btn ghost" id="xClear">Deselect</button><button class="btn" id="xSubmit" disabled>Submit</button></div>
+      <p class="msg" id="xMsg" aria-live="polite" style="text-align:center"></p>
+      <div class="won" hidden><span class="stamp big"></span><p>Last word. Now put them in order.</p><button class="btn" data-go="lock">To the question</button></div>
+    </section>
+
+    <section class="stage sheet" data-stage="lock" hidden>
+      <p class="env">All five envelopes open</p>
+      <h2 class="tt">Five words. One question.</h2>
+      <p class="lede">You've heard it more times than you'll admit. Tap the words in the right order.</p>
+      <div class="slots" id="slots"></div>
+      <p class="phrase">_______ __ ___ ____ __ ?</p>
+      <div class="pool" id="pool"></div>
+      <p class="msg" id="lMsg" aria-live="polite" style="text-align:center"></p>
+    </section>
+
+    <section class="stage sheet" data-stage="ask" hidden>
+      <div class="askbox" id="askbox">
+        <h2 class="tt">Darling, do you miss me?</h2>
+        <p class="sub">Answer honestly. For once.</p>
+        <button class="btn" id="yes">Yes</button>
+        <button class="btn ghost" id="no">No</button>
+      </div>
+    </section>
+
+    <section class="stage sheet" data-stage="reveal" hidden>
+      <p class="env">The last page</p>
+      <h2 class="tt">Knew it.</h2>
+      <p class="lede">Took you long enough. Press play, then read.</p>
+      <div class="voice" id="voice"></div>
+      <div class="letter">
+        <div>
+          <p class="poem" id="poem" data-text="You have answered me with no
+a thousand times, and every time
+your voice gave you away,
+the way a smile gives away a secret.
+So tonight, three letters. At last.
+
+I know you hate it when I stare.
+You lower your eyes,
+find the floor suddenly fascinating,
+and still I look,
+because I have never learned
+how to look at you and stop.
+
+There's a photograph of you in my front seat,
+a cat in your arms, your eyes on the lens,
+a smile you didn't know you were giving me.
+I go back to it more often than I'll admit,
+the way a thirsty man goes back to water.
+
+You live in every thought I keep.
+However long I look at you,
+I am still undone
+by how ravishing you are.
+
+When you're away, I want no perfume in the room,
+only the trace of you left on the duvet.
+I hold the pillow close and call it you.
+It never believes me. Neither do I.
+I hold it anyway.
+
+So give me ordinary nights.
+Me at the desk, half working,
+you on the bed, lost in a word game,
+frowning at a clue, not looking up.
+Beside you, even silence has a heartbeat.
+Not one quiet night with you has ever been dull.
+
+Give me the shy beginnings too:
+the day you linger behind the bathroom door,
+too bashful to step out in just a towel,
+and I hold you close
+until there's no room left for shyness.
+
+I cannot imagine a life
+without you at the centre of it.
+You are mine,
+and mine alone.
+
+So you've said it now.
+It's written, and it's sealed.
+You can't take it back.
+Now say the rest, darling.
+Tell me you love me."></p>
+          <p class="sign">Humaid</p>
+          <button class="btn ghost" id="skip" style="margin-top:12px">Show the whole letter</button>
+        </div>
+        <figure class="nobu"><img src="nobu.jpg" onerror="this.closest('figure').hidden=true" alt="A candlelit table at a Japanese restaurant with peonies, a sushi platter, a gift box and a card"><figcaption>Your birthday, at Nobu</figcaption></figure>
+      </div>
+      <div class="deck">
+        <h3>For our next call</h3>
+        <p class="lede">Draw a card. Whatever comes up, you answer. No skipping, no "no".</p>
+        <div class="chips"><button data-deck="sweet" aria-pressed="true">Sweet</button><button data-deck="dark" aria-pressed="false">After dark</button></div>
+        <div class="card" id="card"><div class="ctop"><span id="dType"></span><span id="dCount"></span></div><p class="ctext" id="dText"></p></div>
+        <div class="row"><button class="btn" id="dNext">Next card</button></div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="band foot"><div class="wrap"><span>Typed by Humaid, for Salma.</span><button id="restart">Start over</button></div></footer>
+<button class="snd" id="snd" aria-pressed="true">Sound: on</button>
+<audio id="music" src="music.mp3" loop preload="none"></audio>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const AUDIO=''; // Humaid's voice note file goes here
+const ORDER=['intro','cryptic','telegram','wordle','picture','connect','lock','ask','reveal'];
+const ROUNDS=['cryptic','telegram','wordle','picture','connect'];
+const KEY={cryptic:'MISS',telegram:'ME',wordle:'DARLING',picture:'DO',connect:'YOU'};
+const PHRASE='DARLING DO YOU MISS ME';
+const PN=5;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LS='salma-letters-1';
+const fresh=()=>({stage:'intro',keys:[],ci:0,wg:[],cx:[],tm:{},tg:[],th:0,snd:true});
+let S=fresh();
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(LS))}catch(e){return null}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const sec=st=>$(`[data-stage="${st}"]`);
+
+/* sound */
+const SFX={key:'sfx-key.mp3',ding:'sfx-ding.mp3',lock:'sfx-lock.mp3',paper:'sfx-paper.mp3',jam:'sfx-jam.mp3'};
+let AC=null;const BUF={};
+function initAudio(){
+  if(AC)return;
+  try{
+    AC=new(window.AudioContext||window.webkitAudioContext)();
+    Object.entries(SFX).forEach(([k,u])=>fetch(u).then(r=>r.arrayBuffer()).then(a=>AC.decodeAudioData(a)).then(b=>{BUF[k]=b}).catch(()=>{}));
+  }catch(e){AC=null}
+}
+let lastKey=0;
+function play(k,vol=1){
+  if(!S.snd||!AC||!BUF[k])return;
+  if(k==='key'){const t=performance.now();if(t-lastKey<35)return;lastKey=t}
+  try{
+    if(AC.state==='suspended')AC.resume();
+    const s=AC.createBufferSource();s.buffer=BUF[k];
+    if(k==='key')s.playbackRate.value=.92+Math.random()*.2;
+    const g=AC.createGain();g.gain.value=vol;s.connect(g);g.connect(AC.destination);s.start();
+  }catch(e){}
+}
+const music=$('#music');music.volume=.32;
+function musicOn(){if(!S.snd)return;const p=music.play();if(p&&p.catch)p.catch(()=>{})}
+function sndUI(){const b=$('#snd');b.textContent=S.snd?'Sound: on':'Sound: off';b.setAttribute('aria-pressed',String(S.snd))}
+$('#snd').onclick=()=>{S.snd=!S.snd;save();sndUI();initAudio();if(S.snd){musicOn();play('key',.6)}else music.pause()};
+const shake=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');play('jam',.7)};
+
+/* typing effect */
+function typeOut(el,text,speed=34,vol=.4){
+  const tok=(el._tok||0)+1;el._tok=tok;
+  if(reduce){el.textContent=text;return Promise.resolve()}
+  el.textContent='';el.classList.add('typing');
+  let i=0;
+  return new Promise(res=>{
+    const step=()=>{
+      if(el._tok!==tok){res();return}
+      if(i>=text.length){el.classList.remove('typing');res();return}
+      const ch=text[i++];el.textContent+=ch;
+      if(ch==='\n')play('ding',.25);else if(ch!==' ')play('key',vol);
+      setTimeout(step,ch==='\n'?260:speed+Math.random()*45);
+    };
+    step();
+  });
+}
+function finishType(el,text){el._tok=(el._tok||0)+1;el.textContent=text;el.classList.remove('typing')}
+
+/* flow */
+function show(){
+  $$('.stage').forEach(s=>s.hidden=s.dataset.stage!==S.stage);
+  $('#game').hidden=S.stage==='intro';
+  $$('.seal').forEach((s,i)=>s.classList.toggle('open',i<S.keys.length));
+  $('#begin').textContent=S.stage==='intro'?'Break the first seal':S.stage==='reveal'?'Back to the last page':'Carry on';
+  sndUI();
+}
+function go(st,scroll=true){
+  S.stage=st;save();show();enter(st);
+  if(st!=='intro'){
+    play('paper',.6);
+    const h=sec(st).querySelector('.tt');if(h&&!h._done){h._done=true;typeOut(h,h.textContent,45,.45)}
+    if(scroll)$('#game').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  }
+}
+function enter(st){
+  ({cryptic:cDraw,telegram:tInit,wordle:wDraw,picture:pInit,connect:xInit,lock:lInit,ask:aInit,reveal:rInit}[st]||(()=>{}))();
+}
+function award(round){
+  if(!S.keys.includes(KEY[round]))S.keys.push(KEY[round]);
+  save();show();
+  setTimeout(()=>play('ding',.8),150);
+  const w=sec(round).querySelector('.won');
+  w.querySelector('.stamp').textContent=KEY[round];
+  w.hidden=false;
+  setTimeout(()=>w.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'}),300);
+}
+function wonState(round){
+  const got=S.keys.includes(KEY[round]);
+  const w=sec(round).querySelector('.won');w.hidden=!got;
+  if(got)w.querySelector('.stamp').textContent=KEY[round];
+  return got;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+$('#begin').onclick=()=>{initAudio();musicOn();go(S.stage==='intro'?'cryptic':S.stage)};
+
+/* shared typewriter keyboard */
+const ROWS=['QWERTYUIOP','ASDFGHJKL','+ZXCVBNM-'];
+function kbHTML(st={},enter=true){
+  return ROWS.map(r=>`<div class="kr">${[...r].map(k=>k==='+'?(enter?'<button data-k="Enter" class="wide">Enter</button>':''):k==='-'?'<button data-k="Backspace" class="wide" aria-label="Delete">Del</button>':`<button data-k="${k}" class="${st[k]||''}">${k}</button>`).join('')}</div>`).join('');
+}
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.target.closest('input,textarea'))return;
+  const k=e.key.length===1?e.key.toUpperCase():e.key;
+  if(k==='Enter'&&e.target.closest('button,a'))return;
+  if(!(k==='Enter'||k==='Backspace'||/^[A-Z]$/.test(k)))return;
+  if(S.stage==='wordle'){e.preventDefault();wKey(k)}
+  else if(S.stage==='telegram'){e.preventDefault();tKey(k)}
+});
+
+/* 1: cryptic */
+const CL=[
+  {q:'Sulk, swapping you for one — [what you wore that night] (4)',a:'SILK',x:'SULK, with U (you) swapped for I (one). Pink silk. I remember.'},
+  {q:'Refusal, but tea-free — [where we celebrated you] (4)',a:'NOBU',x:'NO (refusal) + BUT without its T (tea). Your birthday dinner.'},
+  {q:'Brew with a bearing — [what you do to me every call] (5)',a:'TEASE',x:'TEA (brew) + SE (a bearing: south-east). Every single call.'},
+  {q:'[Held between banks], or [held out on your birthday] (7)',a:'FLOWERS',x:'Two definitions: rivers are things that flow, so flow-ers, held between banks. And the flowers I held out to you on your birthday.'},
+  {q:'Fool around at the depot — [the gift you never asked for] (11)',a:'PLAYSTATION',x:"PLAY (fool around) + STATION (depot). You didn't ask. You wanted it anyway."}
+];
+const PRAISE=['Warm-up done.','Of course you got it.','Show-off.','That one was meant to be hard.','Okay, genius.'];
+let cT='',cG=[],cH=0,cDone=false;
+const cIn=$('#cIn');
+function cDraw(){
+  const got=wonState('cryptic');$('#cBody').hidden=got;if(got)return;
+  const q=CL[S.ci],n=q.a.length;
+  cT='';cG=Array(n).fill('');cH=0;cDone=false;
+  $('#cNum').textContent=`Clue ${S.ci+1} of ${CL.length}`;
+  $('#clue').innerHTML=q.q.replace(/\[(.+?)\]/g,'<span class="def">$1</span>');
+  $('#cellRow').style.setProperty('--n',n);
+  cIn.value='';cIn.maxLength=n;cIn.disabled=false;
+  $('#cExp').hidden=true;$('#cMsg').textContent='';
+  $('#cHint').hidden=false;$('#cCheck').hidden=false;$('#cNext').hidden=true;$('#cHint').textContent='Hint';
+  cCells();
+}
+function cCells(){
+  const n=CL[S.ci].a.length,f=document.activeElement===cIn;
+  $('#cellRow').innerHTML=Array.from({length:n},(_,i)=>{
+    const t=cT[i],g=cG[i],c=['cell'];
+    if(cDone)c.push('ok');else{if(!t&&g)c.push('given');if(f&&i===Math.min(cT.length,n-1))c.push('cur')}
+    return `<span class="${c.join(' ')}">${t||g||''}</span>`;
+  }).join('');
+}
+cIn.addEventListener('input',()=>{const v=cIn.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,CL[S.ci].a.length);if(v.length>cT.length)play('key',.5);cT=v;cIn.value=cT;$('#cMsg').textContent='';cCells()});
+cIn.addEventListener('focus',cCells);cIn.addEventListener('blur',cCells);
+cIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();cCheck()}});
+function cCheck(){
+  if(cDone)return;
+  const q=CL[S.ci],n=q.a.length,g=Array.from({length:n},(_,i)=>cT[i]||cG[i]||'').join('');
+  if(g.length<n){$('#cMsg').textContent=`It's ${n} letters.`;shake($('#cells'));return}
+  if(g===q.a)cSolve(false);else{$('#cMsg').textContent='Not quite. Read it again, slowly.';shake($('#cells'))}
+}
+function cSolve(shown){
+  const q=CL[S.ci];cDone=true;cT=q.a;cIn.value=cT;cIn.disabled=true;cCells();play('ding',.5);
+  $('#clue').querySelectorAll('.def').forEach(d=>d.classList.add('show'));
+  const e=$('#cExp');e.textContent=q.x;e.hidden=false;
+  $('#cMsg').textContent=shown?'There it is.':PRAISE[S.ci];
+  $('#cHint').hidden=true;$('#cCheck').hidden=true;
+  const nx=$('#cNext');nx.hidden=false;nx.textContent=S.ci<CL.length-1?'Next clue':'Open the envelope';nx.focus();
+}
+$('#cCheck').onclick=cCheck;
+$('#cHint').onclick=()=>{
+  const q=CL[S.ci],n=q.a.length,max=Math.ceil(n/2);
+  const order=[...new Set([0,n-1,Math.floor(n/2),1,2,3,4,5,6,7].filter(i=>i<n))];
+  const rev=cG.filter(Boolean).length;
+  if(cH===0){cH=1;$('#clue').querySelectorAll('.def').forEach(d=>d.classList.add('show'));$('#cMsg').textContent='The definition is underlined.';$('#cHint').textContent='Reveal a letter'}
+  else if(rev<max){const i=order[rev];cG[i]=q.a[i];cCells();play('key',.6);$('#cMsg').textContent='';if(rev+1>=max)$('#cHint').textContent='Show answer'}
+  else cSolve(true);
+};
+$('#cNext').onclick=()=>{if(S.ci<CL.length-1){S.ci++;save();cDraw();cIn.focus()}else{$('#cBody').hidden=true;award('cryptic')}};
+
+/* 2: telegram (QWERTY substitution) */
+const TG='EVERY TIME I CALL STOP YOU SAY NO STOP BUT YOUR VOICE SAYS YES STOP TELL ME YOU LOVE ME STOP';
+const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ',QW='QWERTYUIOPASDFGHJKLZXCVBNM';
+const CT=[...TG].map(c=>/[A-Z]/.test(c)?QW[AB.indexOf(c)]:c).join('');
+const SOL={};[...TG].forEach((p,i)=>{if(/[A-Z]/.test(p))SOL[CT[i]]=p});
+const CLET=[...new Set([...CT].filter(c=>/[A-Z]/.test(c)))];
+let tSel=null;
+function tWon(){return S.keys.includes(KEY.telegram)}
+function tInit(){if(!tSel)tSel=CLET.find(c=>!S.tm[c])||CLET[0];$('#tMsg').textContent='';tDraw()}
+function tDraw(){
+  const got=wonState('telegram');
+  const tg=$('#tg');tg.classList.toggle('done',got);
+  tg.innerHTML=CT.split(' ').map(w=>`<span class="tw">${[...w].map(c=>{
+    const cls=['tc'];if(!got){if(c===tSel)cls.push('same');if(S.tg.includes(c))cls.push('given')}
+    return `<button class="${cls.join(' ')}" data-c="${c}" aria-label="Code letter ${c}${S.tm[c]?', guessed '+S.tm[c]:''}"><span class="p">${S.tm[c]||''}</span><span class="c">${c}</span></button>`;
+  }).join('')}</span>`).join('');
+  const used={};Object.values(S.tm).forEach(v=>used[v]='b');
+  $('#tKb').innerHTML=got?'':kbHTML(used,false);
+  $('#tHint').hidden=got;$('#tClear').hidden=got;
+  $('#tHint').textContent=S.th===0?'Hint':S.th<4?`Reveal a letter (${4-S.th} left)`:'No hints left';
+  $('#tHint').disabled=S.th>=4;
+}
+$('#tg').onclick=e=>{const b=e.target.closest('.tc');if(!b||tWon())return;tSel=b.dataset.c;play('key',.3);tDraw()};
+$('#tKb').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.blur();tKey(b.dataset.k)};
+function tNext(from){const i=CLET.indexOf(from);for(let k=1;k<=CLET.length;k++){const c=CLET[(i+k)%CLET.length];if(!S.tm[c])return c}return from}
+function tKey(k){
+  if(tWon())return;
+  if(!tSel)tSel=CLET[0];
+  if(k==='Backspace'){if(!S.tg.includes(tSel)){delete S.tm[tSel];play('key',.4)}}
+  else if(/^[A-Z]$/.test(k)){
+    if(S.tg.includes(tSel)){tSel=tNext(tSel);tDraw();return}
+    const owner=Object.keys(S.tm).find(c=>S.tm[c]===k&&c!==tSel);
+    if(owner&&S.tg.includes(owner)){$('#tMsg').textContent=`${k} is already taken by a hint.`;shake($('#tg'));return}
+    if(owner)delete S.tm[owner];
+    S.tm[tSel]=k;play('key',.55);$('#tMsg').textContent='';
+    tSel=tNext(tSel);
+  }else return;
+  save();tDraw();
+  if(CLET.every(c=>S.tm[c])){
+    const wrong=CLET.filter(c=>S.tm[c]!==SOL[c]).length;
+    if(!wrong){$('#tMsg').textContent='Message received.';award('telegram');tDraw()}
+    else{$('#tMsg').textContent=`Every letter's filled, but ${wrong} ${wrong===1?'is':'are'} wrong.`;shake($('#tg'))}
+  }
+}
+$('#tHint').onclick=()=>{
+  if(S.th===0){S.th=1;save();$('#tMsg').textContent='Hint: the key to this code is sitting on every typewriter. Read it left to right.';tDraw();return}
+  if(S.th>=4)return;
+  const freq={};[...CT].forEach(c=>{if(/[A-Z]/.test(c))freq[c]=(freq[c]||0)+1});
+  const c=CLET.filter(c=>S.tm[c]!==SOL[c]).sort((a,b)=>freq[b]-freq[a])[0];if(!c)return;
+  const owner=Object.keys(S.tm).find(x=>S.tm[x]===SOL[c]);if(owner)delete S.tm[owner];
+  S.tm[c]=SOL[c];S.tg.push(c);S.th++;save();play('ding',.4);
+  $('#tMsg').textContent=`${c} means ${SOL[c]}.`;
+  tSel=tNext(c);tDraw();
+  if(CLET.every(x=>S.tm[x]===SOL[x])){$('#tMsg').textContent='Message received.';award('telegram');tDraw()}
+};
+let tcl=0;
+$('#tClear').onclick=()=>{
+  if(Date.now()-tcl>3000){tcl=Date.now();$('#tMsg').textContent='Tap "Clear all" again to wipe your guesses.';return}
+  tcl=0;Object.keys(S.tm).forEach(c=>{if(!S.tg.includes(c))delete S.tm[c]});save();tSel=CLET[0];$('#tMsg').textContent='';tDraw();
+};
+
+/* 3: wordle */
+const WA='AMALA';let wc='';
+function score(g){const r=Array(5).fill('b'),c={};for(let i=0;i<5;i++){if(g[i]===WA[i])r[i]='g';else c[WA[i]]=(c[WA[i]]||0)+1}for(let i=0;i<5;i++)if(r[i]!=='g'&&c[g[i]]){r[i]='y';c[g[i]]--}return r}
+function wDraw(){
+  const got=wonState('wordle');let h='';
+  for(let r=0;r<6;r++){const g=S.wg[r],sc=g?score(g):null;for(let i=0;i<5;i++){const ch=g?g[i]:(r===S.wg.length?(wc[i]||''):'');h+=`<span class="wt${sc?' '+sc[i]:ch?' typed':''}">${ch}</span>`}}
+  $('#wGrid').innerHTML=h;
+  const st={},pr={g:3,y:2,b:1};S.wg.forEach(g=>score(g).forEach((s,i)=>{if(!st[g[i]]||pr[s]>pr[st[g[i]]])st[g[i]]=s}));
+  $('#kb').innerHTML=got?'':kbHTML(st,true);
+  $('#wHint2').hidden=got||S.wg.length<4;$('#wRetry').hidden=got||S.wg.length<6;
+}
+function wKey(k){
+  if(S.keys.includes(KEY.wordle)||S.wg.length>=6)return;
+  if(k==='Enter'){
+    if(wc.length<5){$('#wMsg').textContent='Five letters, darling.';shake($('#wGrid'));return}
+    S.wg.push(wc);wc='';save();play('ding',.35);
+    if(S.wg[S.wg.length-1]===WA){$('#wMsg').textContent=['First try? Unreal.','Two tries. Showing off.','Three. Very good.','Four. Nicely done.','Five. Phew.','Last guess. Living dangerously.'][S.wg.length-1];wDraw();award('wordle');return}
+    $('#wMsg').textContent=S.wg.length>=6?'Out of guesses. Not like you. Have another go.':'';
+  }else if(k==='Backspace'){wc=wc.slice(0,-1);play('key',.4)}
+  else if(/^[A-Z]$/.test(k)&&wc.length<5){wc+=k;play('key',.55)}
+  wDraw();
+}
+$('#kb').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.blur();wKey(b.dataset.k)};
+$('#wRetry').onclick=()=>{S.wg=[];wc='';save();$('#wMsg').textContent="Fresh page. You've got this.";play('paper',.6);wDraw()};
+
+/* 4: picture */
+let pO=[],pSel=-1,peeks=2,peekT=0;
+function pInit(){
+  pSel=-1;peeks=2;$('#pMsg').textContent='';$('#pz').style.setProperty('--pn',PN);
+  if(wonState('picture')){pO=[...Array(PN*PN).keys()];pDraw(true);return}
+  do{pO=shuffle([...Array(PN*PN).keys()])}while(pO.filter((v,i)=>v===i).length>1);
+  pDraw(false);
+}
+function pDraw(done){
+  const pz=$('#pz');pz.classList.toggle('done',done);
+  pz.innerHTML=pO.map((p,i)=>`<button data-i="${i}" aria-label="Piece ${i+1}" class="${i===pSel?'sel':''}" style="background-position:${(p%PN)*100/(PN-1)}% ${Math.floor(p/PN)*100/(PN-1)}%"${done?' disabled':''}></button>`).join('');
+  $('#pCap').textContent=done?'Caught in 4K':'Exhibit A';
+  $('#pNote').hidden=done;
+  const pk=$('#pPeek');pk.hidden=done;pk.disabled=peeks<1;pk.textContent=peeks?`Peek (${peeks} left)`:'No peeks left';
+  $('#pShuffle').hidden=done;
+}
+$('#pz').onclick=e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const i=+b.dataset.i;play('key',.45);
+  if(pSel<0)pSel=i;else if(pSel===i)pSel=-1;else{[pO[pSel],pO[i]]=[pO[i],pO[pSel]];pSel=-1}
+  if(pO.every((v,k)=>v===k)){pDraw(true);$('#pMsg').textContent='There she is.';award('picture');return}
+  pDraw(false);$('#pz').querySelector(`[data-i="${i}"]`).focus();
+};
+$('#pPeek').onclick=()=>{if(peeks<1)return;peeks--;const p=$('#peek');p.hidden=false;clearTimeout(peekT);peekT=setTimeout(()=>p.hidden=true,1400);pDraw(false)};
+$('#pShuffle').onclick=()=>{play('paper',.5);pInit()};
+
+/* 5: connections */
+const GR=[
+  {n:'Swallows for your soup',w:['EBA','FUFU','TUWO','SEMO'],c:'#f3d29b',l:"Easy. Though we both know you'd pick amala."},
+  {n:'Your birthday night',w:['SILK','NOBU','NOTE','CONSOLE'],c:'#f2b8c5',l:'Pink silk, Nobu, a note I wrote, and a console you never asked for.'},
+  {n:'___ me, on every call',w:['MISS','KISS','TELL','HOLD'],c:'#e7a08e',l:'"Do you miss me?" "Tell me you love me." You know the rest.'},
+  {n:'No + another word',w:['NOMAD','NOBODY','NOTABLE','NOWHERE'],c:'#cdb6e0',l:'Your favourite word, hiding in plain sight. Nobu and Note were the trap.'}
+];
+let xSel=[],xMiss=4,xWords=[],xTried=new Set();
+function xInit(){wonState('connect');xSel=[];xMiss=4;xTried=new Set();$('#xMsg').textContent='';xWords=shuffle(GR.flatMap((g,gi)=>S.cx.includes(gi)?[]:g.w));xDraw()}
+function xDraw(){
+  $('#xSolved').innerHTML=S.cx.map(gi=>{const g=GR[gi];return `<div class="grp" style="background:${g.c}"><b>${g.n}</b><span>${g.w.join(' · ')}</span><small>${g.l}</small></div>`}).join('');
+  $('#xGrid').innerHTML=xWords.map(w=>`<button class="${xSel.includes(w)?'on':''}" data-w="${w}" aria-pressed="${xSel.includes(w)}">${w}</button>`).join('');
+  $('#xGrid').hidden=!xWords.length;
+  $('#xDots').innerHTML=xWords.length?'Mistakes left '+Array.from({length:4},(_,i)=>`<i class="${i<xMiss?'':'gone'}"></i>`).join(''):'';
+  $('#xSubmit').disabled=xSel.length!==4;$('#xCtl').hidden=!xWords.length;
+}
+$('#xGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;const w=b.dataset.w;if(xSel.includes(w))xSel=xSel.filter(x=>x!==w);else if(xSel.length<4)xSel.push(w);play('key',.45);$('#xMsg').textContent='';xDraw()};
+$('#xShuffle').onclick=()=>{xWords=shuffle(xWords);play('paper',.4);xDraw()};
+$('#xClear').onclick=()=>{xSel=[];xDraw()};
+$('#xSubmit').onclick=()=>{
+  if(xSel.length!==4)return;
+  const key=[...xSel].sort().join('|');
+  if(xTried.has(key)){$('#xMsg').textContent='You already tried that one.';return}
+  xTried.add(key);
+  const gi=GR.findIndex((g,i)=>!S.cx.includes(i)&&xSel.every(w=>g.w.includes(w)));
+  if(gi>=0){
+    S.cx.push(gi);save();xWords=xWords.filter(w=>!xSel.includes(w));xSel=[];play('ding',.5);
+    $('#xMsg').textContent=['Easy for you.','Of course.','Mm-hm. Look at you.',"Every group. The trap didn't get you."][S.cx.length-1];
+    xDraw();if(S.cx.length===4)award('connect');return;
+  }
+  const best=Math.max(...GR.map((g,i)=>S.cx.includes(i)?0:xSel.filter(w=>g.w.includes(w)).length));
+  xMiss--;shake($('#xGrid'));
+  if(xMiss<=0){S.cx=[];save();xInit();$('#xMsg').textContent='Out of mistakes. The whole grid starts again. I did warn you.';return}
+  $('#xMsg').textContent=best===3?'One away…':'Not a group.';xDraw();
+};
+
+/* the question */
+let lk=[];
+function lInit(){lk=[];$('#lMsg').textContent='';lDraw()}
+function lDraw(){
+  $('#slots').innerHTML=[0,1,2,3,4].map(i=>lk[i]?`<button class="stamp" data-s="${i}" aria-label="Remove ${lk[i]}">${lk[i]}</button>`:'<span class="slot"></span>').join('');
+  $('#pool').innerHTML=S.keys.map(w=>`<button class="stamp" data-p="${w}"${lk.includes(w)?' disabled':''}>${w}</button>`).join('');
+}
+$('#pool').onclick=e=>{
+  const b=e.target.closest('button');if(!b||b.disabled||lk.length>=5)return;
+  lk.push(b.dataset.p);play('lock',.5);lDraw();
+  if(lk.length===5){
+    if(lk.join(' ')===PHRASE){$('#lMsg').textContent='Click.';play('lock',1);setTimeout(()=>go('ask'),900)}
+    else{$('#lMsg').textContent="That's not how I say it.";shake($('#slots'));setTimeout(()=>{lk=[];lDraw()},800)}
+  }
+};
+$('#slots').onclick=e=>{const b=e.target.closest('button');if(!b)return;lk.splice(+b.dataset.s,1);$('#lMsg').textContent='';lDraw()};
+
+const NO=['No','Are you sure?','Salma.','Liar.','Try that again','Be honest','Okay, fine. Yes.'];
+let aN=0,aLast=0;
+function aInit(){aN=0;const n=$('#no');n.textContent=NO[0];n.style.left='';n.style.top='';n.className='btn ghost';$('#yes').style.transform=''}
+function dodge(){
+  if(aN>=NO.length-1||Date.now()-aLast<350)return;
+  aLast=Date.now();aN++;play('key',.6);
+  const n=$('#no'),box=$('#askbox');n.textContent=NO[aN];
+  if(aN===NO.length-1){n.className='btn';return}
+  const y=$('#yes'),s=1+aN*.1;y.style.transform=`scale(${s})`;
+  const w=n.offsetWidth,h=n.offsetHeight,W=box.clientWidth,H=box.clientHeight;
+  const cx=y.offsetLeft+y.offsetWidth/2,cy=y.offsetTop+y.offsetHeight/2,hw=y.offsetWidth*s/2+14,hh=y.offsetHeight*s/2+14;
+  let x=0,t=0,ok=false;
+  for(let k=0;k<60&&!ok;k++){x=4+Math.random()*Math.max(0,W-w-8);t=160+Math.random()*Math.max(0,H-h-168);ok=x+w<cx-hw||x>cx+hw||t+h<cy-hh||t>cy+hh}
+  if(!ok)t=H-h-8>cy+hh?H-h-8:160;
+  n.style.left=Math.round(x)+'px';n.style.top=Math.round(t)+'px';
+}
+const noB=$('#no');
+noB.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge()});
+noB.addEventListener('pointerdown',e=>{if(aN<NO.length-1){e.preventDefault();dodge()}});
+noB.addEventListener('click',()=>{if(aN>=NO.length-1)go('reveal');else dodge()});
+$('#yes').onclick=()=>{play('ding',.9);go('reveal')};
+
+/* the last page */
+const DECK={
+  sweet:[
+    ['Truth','What did you actually think when I opened the door for you at Nobu?'],
+    ['Truth',"What's your favourite thing I've ever written for you?"],
+    ['Dare','Send me a voice note saying "I miss you." No "no" allowed.'],
+    ['Would you rather','Relive your birthday night, or plan the next one together?'],
+    ['Truth','Which of my lines works on you every time, even when you say no?'],
+    ['Dare',"Tell me one thing you've never said because you were too proud."],
+    ['Would you rather','A long call where we say nothing, or a short one where we say everything?'],
+    ['Truth','When did you first realise you were in trouble with me?']
+  ],
+  dark:[
+    ['Dare','Wear the pink silk on our next video call. You know why.'],
+    ['Truth',"What's the one thing I do that you pretend doesn't affect you?"],
+    ['Would you rather','I whisper it, or I text it and make you wait?'],
+    ['Truth',"When you see me again, what's the first thing you want me to do?"],
+    ['Dare','Describe our next date in five words. Make them dangerous.'],
+    ['Truth',"Rate my flirting out of ten. Then explain why it's a ten."],
+    ['Would you rather',"Forehead kisses all night, or one kiss you'll think about for a week?"],
+    ['Dare',"Send me a photo of you blushing. I'll wait."],
+    ['Truth',"What's something I said that you replayed in your head that night?"],
+    ['Dare',"Tell me what you'd do if I were there right now. Keep it PG. Or don't."],
+    ['Would you rather','I call you "darling", or say your full name, slowly?'],
+    ['Truth','What was the last thing you thought about before you fell asleep last night? Honestly.']
+  ]
+};
+const MIC='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3e8d4" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+let dk='sweet',dO=[],dI=0;
+const poem=$('#poem'),POEM=poem.dataset.text;
+function rInit(){
+  $('#voice').innerHTML=AUDIO
+    ?`<div class="mic" aria-hidden="true">${MIC}</div><audio controls preload="metadata" src="${AUDIO}"></audio>`
+    :`<div class="mic" aria-hidden="true">${MIC}</div><div style="flex:1 1 220px"><b class="tw-font" style="font-size:19px;color:var(--maroon)">A voice note, just for you</b><br><span class="muted" style="font-size:15px">Draft: Humaid's recording goes here.</span></div>`;
+  if(!poem.textContent){$('#skip').hidden=false;typeOut(poem,POEM,26,.32).then(()=>{$('#skip').hidden=true})}
+  else $('#skip').hidden=true;
+  deal(dk);
+}
+$('#skip').onclick=()=>{finishType(poem,POEM);$('#skip').hidden=true};
+function deal(k){dk=k;dO=shuffle(DECK[k].map((_,i)=>i));dI=0;dShow()}
+function dShow(){
+  const [t,x]=DECK[dk][dO[dI]];
+  const c=$('#card');c.className='card'+(dk==='dark'?' dark':'');void c.offsetWidth;c.classList.add('in');
+  $('#dType').textContent=t;$('#dText').textContent=x;$('#dCount').textContent=`${dI+1} of ${dO.length}`;
+  $$('[data-deck]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.deck===dk)));
+}
+$('#dNext').onclick=()=>{dI++;if(dI>=dO.length){dO=shuffle(dO);dI=0}play('paper',.5);dShow()};
+$$('[data-deck]').forEach(b=>b.onclick=()=>{play('key',.5);deal(b.dataset.deck)});
+
+/* tester shortcut: tap the "Envelope ... of five" line three times to open that envelope */
+let envTaps=[];
+$$('.env').forEach(el=>el.addEventListener('click',()=>{
+  const now=Date.now();envTaps=envTaps.filter(t=>now-t<1500);envTaps.push(now);
+  if(envTaps.length<3)return;envTaps=[];
+  const st=S.stage;if(!ROUNDS.includes(st)||S.keys.includes(KEY[st]))return;
+  if(st==='cryptic'){S.ci=CL.length-1;$('#cBody').hidden=true}
+  if(st==='telegram')CLET.forEach(c=>{S.tm[c]=SOL[c]});
+  if(st==='wordle'){S.wg=[...S.wg.slice(0,5),WA];wc=''}
+  if(st==='picture'){pO=[...Array(PN*PN).keys()];pSel=-1;pDraw(true)}
+  if(st==='connect'){S.cx=[0,1,2,3];xWords=[];xSel=[]}
+  award(st);
+  if(st==='telegram')tDraw();if(st==='wordle')wDraw();if(st==='connect')xDraw();
+}));
+
+/* start over */
+let rs=0;
+$('#restart').onclick=()=>{
+  const b=$('#restart');
+  if(Date.now()-rs>4000){rs=Date.now();b.textContent='Tap again to start over';setTimeout(()=>{b.textContent='Start over'},4000);return}
+  rs=0;b.textContent='Start over';const snd=S.snd;S=fresh();S.snd=snd;tSel=null;poem.textContent='';$$('.tt').forEach(h=>h._done=false);save();go('intro',false);window.scrollTo(0,0);
+};
+
+window.claude?.hot?.snapshot?.(()=>S);
+function start(d){
+  const s=(d&&d.stage)?d:load();
+  if(s&&ORDER.includes(s.stage))S=Object.assign(fresh(),s);
+  show();
+  if(S.stage!=='intro')enter(S.stage);
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+</body>
+</html>
